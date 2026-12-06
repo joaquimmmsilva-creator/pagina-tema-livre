@@ -1,0 +1,156 @@
+/* Estilo geral */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #222222;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
+
+.container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+/* Cabeçalho e menu */
+header {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  padding: 18px 0;
+}
+
+header h1 { margin: 0; font-size: 1.7rem; }
+header p { margin: 4px 0 0; font-size: 0.95rem; color: #cccccc; }
+header nav { margin-top: 12px; }
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 6px 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+header nav a:hover { background-color: #c62828; }
+
+/* Seções e lista */
+main { padding-top: 24px; padding-bottom: 36px; }
+
+section {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+section h2 {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+  color: #1c1c1c;
+}
+
+section p { margin: 0 0 12px; }
+#sobre ul { margin: 0; padding-left: 20px; }
+#sobre li { margin-bottom: 6px; }
+
+/* Grade de carros */
+.grade-carros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.card-carro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-carro img { width: 100%; height: 200px; object-fit: cover; }
+.card-carro h3 { margin: 14px 14px 6px; font-size: 1.1rem; color: #1c1c1c; }
+.card-carro p { margin: 0 14px 10px; font-size: 0.92rem; color: #555555; }
+.card-carro .preco { margin-top: auto; padding-bottom: 14px; font-size: 1.15rem; font-weight: bold; color: #c62828; }
+
+/* Formulário */
+#form-simulador { max-width: 500px; width: 100%; margin-top: 14px; }
+.campo { margin-bottom: 14px; }
+.campo label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.94rem; }
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #bbbbbb;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.campo input:focus,
+.campo select:focus { outline: none; border-color: #1c1c1c; }
+
+.campo input.campo-erro,
+.campo select.campo-erro,
+.campo-erro { border-color: #c62828; background-color: #fdecea; }
+
+#form-simulador button[type="submit"] {
+  padding: 12px 20px;
+  background-color: #c62828;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#form-simulador button[type="submit"]:hover { background-color: #a81f1f; }
+
+/* Caixa de erro e sucesso */
+.resultado {
+  max-width: 500px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  overflow-wrap: break-word;
+}
+
+.resultado:empty { display: none; }
+.resultado.erro { background-color: #fdecea; border-color: #c62828; color: #8e1b1b; }
+.resultado.sucesso { background-color: #eaf7ed; border-color: #2e7d32; color: #1b5e20; }
+.resultado p { margin: 4px 0; }
+
+/* Rodapé */
+footer { background-color: #1c1c1c; color: #dddddd; padding: 22px 0; text-align: center; font-size: 0.9rem; }
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+
+/* Responsivo para celular */
+@media (max-width: 650px) {
+  header { padding: 14px 0; }
+  header nav ul { gap: 8px; }
+  section { padding: 16px; }
+  .grade-carros { grid-template-columns: 1fr; }
+  #form-simulador button[type="submit"] { width: 100%; }
+}
